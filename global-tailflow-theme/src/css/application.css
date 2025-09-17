@@ -1,0 +1,110 @@
+/* ================================================
+   application.css (global-only; no custom classes)
+   - Tailwind & Flowbite are loaded via client extension/CDN
+   - This file provides tiny global tweaks and RTL/LTR behavior
+   - Uses only element selectors, attribute selectors, and known Liferay IDs
+   ================================================= */
+
+
+/* 1) Base font stacks (global) */
+html {
+    /* Tailwind’s default font stacks (approx) */
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans,
+    Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    color-scheme: light dark; /* allow OS dark mode for form controls, etc. */
+}
+
+/* Prefer a legible Arabic stack automatically for Arabic locales */
+:lang(ar) {
+    font-family: "Tajawal", "Noto Kufi Arabic", "Amiri", "Geeza Pro",
+    "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* 2) Direction handling (automatic via <html dir="..."> from your FTL) */
+html[dir="ltr"] body { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] body { direction: rtl; unicode-bidi: isolate; }
+
+/* Lists & paragraphs should respect logical padding in both directions */
+html[dir="ltr"] ul, html[dir="ltr"] ol { padding-inline-start: 1.25rem; }
+html[dir="rtl"] ul, html[dir="rtl"] ol { padding-inline-start: 1.25rem; }
+
+/* Inputs follow language direction but keep numbers aligned naturally */
+input, textarea, select {
+    text-align: start; /* respects LTR/RTL */
+}
+
+/* 3) Page chrome & safe defaults (minimal, global only) */
+html, body {
+    height: 100%;
+}
+
+body {
+    /* Tailwind’s preflight already normalizes much; just keep a safe bg */
+    background-color: #ffffff;
+}
+
+main {
+    min-height: 60vh; /* ensure content area never collapses */
+}
+
+/* Make media responsive globally (harmless with Tailwind preflight) */
+img, svg, video, canvas, audio, iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 4) Liferay control menu stacking vs Flowbite layers
+      Keep admin bar above Flowbite dropdowns/modals without adding classes */
+#controlMenu {
+    position: relative;
+    z-index: 1100; /* above modals/backdrops below */
+}
+
+/* Flowbite modal backdrop uses a data attribute.
+   Raise slightly but keep under control menu. */
+[data-modal-backdrop] {
+    z-index: 1050; /* sits below #controlMenu */
+}
+
+/* Flowbite dropdown menus are absolutely positioned elements in your markup.
+   If your dropdown container uses a sibling UL or DIV, this ensures it floats
+   above page content but below the control menu. We avoid naming any custom class. */
+[role="menu"],
+[role="listbox"],
+[popover] {
+    z-index: 1040;
+}
+
+/* 5) Reduce tap highlight on touch devices (global, non-class) */
+* {
+    -webkit-tap-highlight-color: rgba(0,0,0,0.05);
+}
+
+/* 6) Respect prefers-reduced-motion globally (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* 7) Print basics (global) */
+@media print {
+    /* Force light background for better print contrast */
+    body { background: #fff !important; }
+    a { text-decoration: underline; }
+    /* Avoid header/footer overlapping */
+    header, footer, nav { break-inside: avoid; }
+}
+
+.search-bar-suggestions .input-group .input-group-inset-item-after{
+    border-color: #6b7280 !important;
+}
+
+.search-bar-suggestions .input-group .input-group-item .input-group-inset-after.form-control{
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius:0.25rem;
+}
